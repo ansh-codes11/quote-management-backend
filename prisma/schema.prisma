@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model QuoteRequest {
+  id             Int      @id @default(autoincrement())
+  customer       String
+  project        String
+  status         String   @default("New")
+  estimatedValue Float
+  createdDate    DateTime @default(now())
+
+  analyses AnalysisResult[]
+}
+
+model AnalysisResult {
+  id            Int      @id @default(autoincrement())
+  quoteId       Int
+  risk          String
+  confidence    Int
+  missingItems  String
+  analyzedAt    DateTime @default(now())
+
+  quote QuoteRequest @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+}
